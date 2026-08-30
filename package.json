@@ -1,0 +1,55 @@
+{
+  "name": "pinterest-unofficial",
+  "version": "0.1.0",
+  "description": "Unofficial Pinterest SDK — reverse-engineered from live HTTP captures (HTTP Toolkit). Resource API + GraphQL + v3 API proxy. Not affiliated with Pinterest.",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test --import tsx tests/**/*.test.ts",
+    "test:live": "tsx tests/live.test.ts"
+  },
+  "engines": {
+    "node": ">=18.17"
+  },
+  "keywords": [
+    "pinterest",
+    "sdk",
+    "scraper",
+    "api",
+    "unofficial"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "puppeteer": ">=22.0.0",
+    "super-puppeteer": ">=1.0.0"
+  },
+  "peerDependenciesMeta": {
+    "super-puppeteer": {
+      "optional": true
+    },
+    "puppeteer": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "puppeteer": "^25.9.0",
+    "super-puppeteer": "^1.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}
